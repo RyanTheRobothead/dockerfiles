@@ -1,7 +1,7 @@
 services:
   paperless_broker:
     container_name: paperless_broker
-    image: docker.io/valkey/valkey:9-alpine@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
+    image: docker.io/valkey/valkey:9-alpine@sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66
     restart: unless-stopped
     volumes:
       - ${DATA_DIR}/paperless/data/paperless_brokerdata:/data
@@ -50,7 +50,7 @@ services:
       - docker-volume-backup.stop-during-backup=true
   gotenberg:
     container_name: gotenberg
-    image: docker.io/gotenberg/gotenberg:9.10@sha256:a7726e0f52a4344656031393f0f61fdf35cd28aaf697c7ac3aea9519d72d726e
+    image: docker.io/gotenberg/gotenberg:9.12@sha256:656d0a5d892ae228756cbbcddb7d17065ced9d2de7d030c91f72bcb77bb73fcf
     restart: unless-stopped
     # The gotenberg chromium route is used to convert .eml files. We do not
     # want to allow external content like tracking pixels or even javascript.
