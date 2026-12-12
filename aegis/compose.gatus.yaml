@@ -1,6 +1,6 @@
 services:
   gatus:
-    image: twinproduction/gatus:latest@sha256:20d582f02c0d23d6c44c7d156d4d71da8f0eb59d9cfaef1b3a703070d8a7e768
+    image: twinproduction/gatus:latest@sha256:a695ee4266558a8994a426c054b63e344cf2da8b952fa1ef1165c2d25ba7fe78
     container_name: gatus
     restart: unless-stopped
     env_file: ./gatus.env
