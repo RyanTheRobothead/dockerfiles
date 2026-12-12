@@ -1,7 +1,7 @@
 services:
   autoheal:
     container_name: autoheal
-    image: willfarrell/autoheal@sha256:4a20f610ad342e29981ba528d3c41825c7e1d5634ce29ffd87afa709108d17c4
+    image: willfarrell/autoheal@sha256:fbfb91b1238916f5cce07968ff400a1c17ef377081194b0d0c15c6c86b751272
     restart: unless-stopped
     environment:
       - AUTOHEAL_CONTAINER_LABEL=all
@@ -11,7 +11,7 @@ services:
     volumes: 
       - /var/run/docker.sock:/var/run/docker.sock
   smokeping:
-    image: ghcr.io/linuxserver/smokeping@sha256:6d558c921bb622b4522e5e8aadde452efe3c764acf756208c3a25adc9f2ad369
+    image: ghcr.io/linuxserver/smokeping@sha256:19f8588ebf5669c5b7487c16a8b2694a9c895a70e801709a9f3b8cacddcad9b8
     container_name: smokeping
     environment: 
       - PUID=1000
@@ -26,7 +26,7 @@ services:
       - "[fd7a:115c:a1e0:ab12:4843:cd96:625d:5e80]:8888:80"
     restart: unless-stopped
   swag:
-    image: linuxserver/swag@sha256:11df3a68820e5c6afa1906c2b9119e77c92ce51502b79fd3946ee394aa3cea9e
+    image: linuxserver/swag@sha256:f781c21e5ba2f9970334d73ca9966cc76f6a37eea5574017cce677848d047065
     container_name: swag
     cap_add:
       - NET_ADMIN
@@ -46,7 +46,7 @@ services:
       - 80:80
     restart: unless-stopped
   librespeed:
-    image: lscr.io/linuxserver/librespeed:latest@sha256:ad54c25a773cd7bfad5fd5dd82a4987a899edb0a9762e285c842eeb16bef4244
+    image: lscr.io/linuxserver/librespeed:latest@sha256:6785d114df3659c5ed4b8f6d4ad8d9e62652d09805a6d2b369196480b0489c9b
     container_name: librespeed
     environment:
       - PUID=1000
