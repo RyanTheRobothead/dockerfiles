@@ -1,7 +1,7 @@
 services:
   autoheal:
     container_name: autoheal
-    image: willfarrell/autoheal@sha256:ba795096fcead8d1e7e0fb3bf7f91c9dfc84f962a47ff01c878d56845573e827
+    image: willfarrell/autoheal@sha256:a8902e0712559c42ec5babadee0f82b9b7e235d8e4b060bf8f4aaaa0bf5dea32
     restart: unless-stopped
     environment:
       - AUTOHEAL_CONTAINER_LABEL=all
@@ -46,7 +46,7 @@ services:
       - 80:80
     restart: unless-stopped
   librespeed:
-    image: lscr.io/linuxserver/librespeed:latest@sha256:6785d114df3659c5ed4b8f6d4ad8d9e62652d09805a6d2b369196480b0489c9b
+    image: lscr.io/linuxserver/librespeed:latest@sha256:6ff77dd4cc8cacc098fee686fcf3aeeb73fac5a701d51a0e992ff55e23f626fb
     container_name: librespeed
     environment:
       - PUID=1000
