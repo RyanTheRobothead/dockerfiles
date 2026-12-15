@@ -41,7 +41,7 @@ services:
     labels:
       - docker-volume-backup.stop-during-backup=true
   radarr:
-    image: linuxserver/radarr@sha256:aadd795db4c32fd8a94afce373491d37e8030a1c876b845b5eb37f18e79b9bda
+    image: linuxserver/radarr@sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994
     container_name: radarr
     depends_on: ["gluetun"]
     network_mode: service:gluetun
@@ -124,7 +124,7 @@ services:
     labels:
       - docker-volume-backup.stop-during-backup=true
   gluetun:
-    image: qmcgaw/gluetun@sha256:44156eaaae4641b36d24dad43146c8d37a7d003f320985e8123e54ba467d0f92
+    image: qmcgaw/gluetun@sha256:d99e1a5a281175aeaa53cf611f9bca232637943a2d98fccb9ba1d424918cd99c
     container_name: gluetun
     restart: unless-stopped
     env_file: ./gluetun.env
@@ -186,7 +186,7 @@ services:
     labels:
       - docker-volume-backup.stop-during-backup=true
   qbittorrent:
-    image: linuxserver/qbittorrent@sha256:f9ce3b344bcbb2b5921392879a2a8347fe03b52ee4c66fbe35ef5bc526545a5c
+    image: linuxserver/qbittorrent@sha256:28815c59056685ecaa8a5daa56c632912093f834268f29763bb51c48600167fc
     container_name: qbittorrent
     depends_on: ["gluetun"]
     network_mode: service:gluetun
