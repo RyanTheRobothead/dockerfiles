@@ -12,7 +12,7 @@ include:
 services:
   autoheal:
     container_name: autoheal
-    image: willfarrell/autoheal@sha256:a8902e0712559c42ec5babadee0f82b9b7e235d8e4b060bf8f4aaaa0bf5dea32
+    image: willfarrell/autoheal@sha256:68b15c9ac0dc393cf2353ed55f998c710a8355493bcdad038bf372592d956c76
     restart: unless-stopped
     network_mode: host
     environment:
