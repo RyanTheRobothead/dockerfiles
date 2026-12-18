@@ -54,6 +54,11 @@
       "matchCurrentValue": "11",
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "Sunset images: stopped containers kept for rollback behind the sunset compose profile; keep the pin on the image the container has",
+      "matchPackageNames": ["lscr.io/linuxserver/librespeed"],
+      "enabled": false
     }
   ]
 }

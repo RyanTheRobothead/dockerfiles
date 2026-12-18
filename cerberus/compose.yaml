@@ -50,7 +50,9 @@ services:
     # 2026-12-17 and kept for rollback. The sunset profile keeps `docker
     # compose up -d` (with or without --remove-orphans) and `pull` from
     # touching it. Roll back with `docker compose --profile sunset start
-    # librespeed`.
+    # librespeed`; if a plain `docker compose down` has since removed the
+    # network, `docker compose --profile sunset up -d librespeed` recreates it
+    # (from the pinned digest, which Renovate leaves alone for sunset images).
     profiles: [sunset]
     image: lscr.io/linuxserver/librespeed:latest@sha256:e553495f2bc8f2e20e7b1dd2c73367e4f885a489f685e5df7244bdc4be3496ea
     container_name: librespeed

@@ -133,16 +133,16 @@
         container: gatus
         server: my-docker
         description: Watches SleeperService
+    - LibreSpeed:
+        href: http://sleeperservice:8889
+        icon: librespeed.png
+        description: Speed test from SleeperService
 
 - Cerberus:
     - Smokeping:
         href: http://cerberus:8888
         icon: smokeping.png
         description: Latency monitoring
-    - LibreSpeed:
-        href: http://cerberus:8889
-        icon: librespeed.png
-        description: Speed test
     - SWAG:
         href: https://cerberus
         icon: swag.png
