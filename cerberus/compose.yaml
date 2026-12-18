@@ -39,7 +39,24 @@ services:
       - PGID=100
       - TZ=America/Chicago
       - URL=ryandlewis.dev
-      - SUBDOMAINS=warden,request,cloud,foundry,jellyfin,plex,neofoundry,immich,audiobookshelf,collabora
+      # foundry, neofoundry and audiobookshelf moved to SleeperService in
+      # Phase 2 batch 2. Their HTTP-01 challenges reach SleeperService now, so
+      # they would fail this certificate's renewal whole.
+      #
+      # Never apply a change to this list (or URL, VALIDATION...) with a plain
+      # `up -d`: SWAG's init sees it differ from ORIGSUBDOMAINS in
+      # /config/.donoteditthisfile.conf, revokes the certificate and deletes
+      # every certbot lineage, redirect-domains included, so nginx can't start.
+      # Instead, reissue the lineage in place (dry run first), then record the
+      # new list in that file and recreate SWAG in one go:
+      #   docker exec swag certbot certonly --standalone -n \
+      #     --cert-name warden.ryandlewis.dev --config-dir /config/etc/letsencrypt \
+      #     --key-type ecdsa -d warden.ryandlewis.dev -d request.ryandlewis.dev ... \
+      #     --pre-hook 's6-svc -d /run/service/svc-nginx' \
+      #     --post-hook 's6-svc -u /run/service/svc-nginx'
+      # (the homelab project's batch 2 runbook has the full commands). The
+      # moved names' proxy-confs stay on the host until the decommission.
+      - SUBDOMAINS=warden,request,cloud,jellyfin,plex,immich,collabora
       - ONLY_SUBDOMAINS=true
       - VALIDATION=http
       - EMAIL=public+letsencrypt@ryandlewis.dev
