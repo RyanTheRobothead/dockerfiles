@@ -137,12 +137,12 @@
         href: http://sleeperservice:8889
         icon: librespeed.png
         description: Speed test from SleeperService
+    - Smokeping:
+        href: http://sleeperservice:8888
+        icon: smokeping.png
+        description: Latency from SleeperService
 
 - Cerberus:
-    - Smokeping:
-        href: http://cerberus:8888
-        icon: smokeping.png
-        description: Latency monitoring
     - SWAG:
         href: https://cerberus
         icon: swag.png
