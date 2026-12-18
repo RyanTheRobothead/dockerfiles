@@ -46,6 +46,12 @@ services:
       - 80:80
     restart: unless-stopped
   librespeed:
+    # Sunset (Phase 2 batch 1): moved to SleeperService, container stopped
+    # 2026-12-17 and kept for rollback. The sunset profile keeps `docker
+    # compose up -d` (with or without --remove-orphans) and `pull` from
+    # touching it. Roll back with `docker compose --profile sunset start
+    # librespeed`.
+    profiles: [sunset]
     image: lscr.io/linuxserver/librespeed:latest@sha256:e553495f2bc8f2e20e7b1dd2c73367e4f885a489f685e5df7244bdc4be3496ea
     container_name: librespeed
     environment:
