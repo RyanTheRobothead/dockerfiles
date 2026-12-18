@@ -39,7 +39,14 @@ services:
       - PGID=100
       - TZ=America/Chicago
       - URL=ryandlewis.dev
-      - SUBDOMAINS=warden,request,cloud,foundry,jellyfin,plex,neofoundry,immich,audiobookshelf,collabora
+      # foundry, neofoundry and audiobookshelf moved to SleeperService in
+      # Phase 2 batch 2. Their HTTP-01 challenges reach SleeperService now, so
+      # they would fail this certificate's renewal whole. Changing this list
+      # makes SWAG revoke and delete its certificate before ordering the new
+      # one, so every name left must still resolve here first. Their
+      # proxy-confs stay on the host for now; rollback means re-adding them
+      # here as well as pointing DNS back.
+      - SUBDOMAINS=warden,request,cloud,jellyfin,plex,immich,collabora
       - ONLY_SUBDOMAINS=true
       - VALIDATION=http
       - EMAIL=public+letsencrypt@ryandlewis.dev
