@@ -128,17 +128,32 @@ services:
     image: pihole/pihole:latest@sha256:66c798d79a95c2691f280329c3611dba1746117c61c9f331907ca35a06a52778
     restart: unless-stopped
     ports:
-      - 53:53/tcp
-      - 53:53/udp
+      # DNS on localhost and the tailnet only, not every interface; the LAN
+      # waits for Blocky on the Pis. Docker's publishing bypasses the host
+      # firewall, so these bindings are the limit. They match the
+      # destination address only: a LAN neighbour that routes the tailnet
+      # address via Aegis would also get answers (Aegis is behind NAT).
+      - 127.0.0.1:53:53/tcp
+      - 127.0.0.1:53:53/udp
+      - 100.117.195.49:53:53/tcp
+      - 100.117.195.49:53:53/udp
+      - "[fd7a:115c:a1e0::b537:c331]:53:53/tcp"
+      - "[fd7a:115c:a1e0::b537:c331]:53:53/udp"
       # Admin UI is tailnet-only
       - 100.117.195.49:8880:80
       - "[fd7a:115c:a1e0::b537:c331]:8880:80"
     environment:
       - TZ=America/Chicago
+      # Answer every client that reaches the bindings above. The default,
+      # LOCAL, answers only Docker's own subnet: published-port DNAT keeps
+      # the client's address, so tailnet queries worked only while
+      # Tailscale's exit-node masquerade ran ahead of Docker's FORWARD
+      # rules, and a Docker-only restart (2026-12-13) broke them. Set here,
+      # the mode is read-only in Pi-hole's UI and API.
+      - FTLCONF_dns_listeningMode=ALL
     env_file: pihole.env
     volumes:
       - ${DATA_DIR}/pihole/etc-pihole/:/etc/pihole
-      - ${DATA_DIR}/pihole/etc-dnsmasq.d/etc/dnsmasq.d
     dns:
         - 127.0.0.1
         - 1.1.1.1
