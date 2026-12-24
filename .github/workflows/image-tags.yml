@@ -1,0 +1,18 @@
+# Fails when an image on Aegis doesn't name its version
+name: Image tags
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  image-tags:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - run: .github/scripts/check-image-tags.sh
