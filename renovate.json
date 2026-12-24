@@ -17,8 +17,15 @@
       "matchStrings": ["github:NixOS/nixpkgs/(?<currentDigest>[0-9a-f]{40})"],
       "depNameTemplate": "nixpkgs",
       "packageNameTemplate": "https://github.com/NixOS/nixpkgs",
-      "currentValueTemplate": "nixos-26.05",
+      "currentValueTemplate": "nixos-26.11",
       "datasourceTemplate": "git-refs"
+    },
+    {
+      "description": "Frozen images (see their rule): a PR on this comment says a release is out",
+      "customType": "regex",
+      "managerFilePatterns": ["/^aegis/compose\\.(media|gatus)\\.yaml$/"],
+      "matchStrings": ["# newest (?<depName>\\S+) release: (?<currentValue>v\\S+)"],
+      "datasourceTemplate": "github-releases"
     }
   ],
   "packageRules": [
@@ -51,7 +58,7 @@
     {
       "description": "The v11 Foundry server is held back on purpose",
       "matchPackageNames": ["felddy/foundryvtt"],
-      "matchCurrentValue": "11",
+      "matchCurrentValue": "/^11\\./",
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
@@ -59,6 +66,50 @@
       "description": "Sunset images: stopped containers kept for rollback behind the sunset compose profile; keep the pin on the image the container has",
       "matchPackageNames": ["lscr.io/linuxserver/librespeed", "ghcr.io/linuxserver/smokeping"],
       "enabled": false
+    },
+    {
+      "description": "Development builds, frozen until a release has their fixes; the compose files say why. Remove an image here when it moves to a release",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["qmcgaw/gluetun", "twinproduction/gatus"],
+      "enabled": false
+    },
+    {
+      "description": "One PR each, apart from routine updates: it means switching a frozen image",
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["passteque/gluetun", "TwiN/gatus"],
+      "groupName": "{{{depName}}} release"
+    },
+    {
+      "description": "Follow the branch only; old tags like v208 look like newer versions",
+      "matchDatasources": ["git-refs"],
+      "matchPackageNames": ["https://github.com/NixOS/nixpkgs"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "enabled": false
+    },
+    {
+      "description": "Old mislabelled tags (20.04.1, 14.3.9) sort above the real versions",
+      "matchPackageNames": ["linuxserver/qbittorrent"],
+      "allowedVersions": "<14"
+    },
+    {
+      "description": "An old mislabelled tag (8.1.2135) sorts above the real versions",
+      "matchPackageNames": ["ghcr.io/linuxserver/lidarr"],
+      "allowedVersions": "<8"
+    },
+    {
+      "description": "Tags like version-12.4ubu2604",
+      "matchPackageNames": ["ghcr.io/linuxserver/jellyfin"],
+      "versioning": "regex:^version-(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?ubu\\d+$"
+    },
+    {
+      "description": "Tags like version-v26.3",
+      "matchPackageNames": ["ghcr.io/linuxserver/nzbget"],
+      "versioning": "regex:^version-v(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?$"
+    },
+    {
+      "description": "Tags like 1.43.6.11212-fa660d0cd, where the suffix is a commit",
+      "matchPackageNames": ["plexinc/pms-docker"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)-[0-9a-f]{9}$"
     }
   ]
 }
