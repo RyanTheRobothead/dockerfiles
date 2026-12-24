@@ -7,6 +7,16 @@ services:
     ports:
       - 100.117.195.49:8090:8080
       - "[fd7a:115c:a1e0::b537:c331]:8090:8080"
+    # At boot Docker starts containers before Tailscale writes the host's
+    # resolv.conf, and they keep what they started with, so `sleeperservice`
+    # didn't resolve until a restart. Name Tailscale's DNS and the tailnet's
+    # search domain here instead. 1.1.1.1 is only used when Tailscale's DNS
+    # doesn't answer or returns an error, so the Discord alerts still go out.
+    dns:
+      - 100.100.100.100
+      - 1.1.1.1
+    dns_search:
+      - tailf41b8.ts.net
     volumes:
       - ./gatus/config.yaml:/config/config.yaml:ro
       - ${DATA_DIR}/gatus/data:/data
