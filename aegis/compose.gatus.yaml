@@ -1,6 +1,13 @@
 services:
   gatus:
-    image: twinproduction/gatus:v5.38.0@sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415
+    # Frozen on a development build (2026-12-19, commit e60c431): release
+    # v5.38.0 has a brotli library with a known-exploited hole
+    # (CVE-2026-111497). Renovate leaves the image alone and bumps the next
+    # line when a release comes out. To move to it, also remove Gatus's freeze
+    # from renovate.json and its exception from
+    # .github/scripts/check-image-tags.sh.
+    # newest TwiN/gatus release: v5.38.0
+    image: twinproduction/gatus:latest@sha256:2381674fb70765fb4c86a01f24308e5cdc56b5268749537eddb00f42ba91b933
     container_name: gatus
     restart: unless-stopped
     env_file: ./gatus.env

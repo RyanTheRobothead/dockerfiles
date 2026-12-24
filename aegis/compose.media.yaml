@@ -126,9 +126,12 @@ services:
   gluetun:
     # Frozen on a development build (2026-12-21, commit 4ba00de): release
     # v3.41.3 can leak traffic outside the VPN when the tunnel drops
-    # (passteque/gluetun#3510). Renovate leaves the image alone and bumps the
-    # next line instead; move to that release if it has the fix.
-    # newest gluetun release: v3.41.3
+    # (passteque/gluetun#3510). 3.41.4-rc2 has the fix, but is a lightly
+    # tested candidate from an older branch. Renovate leaves the image alone
+    # and bumps the next line when a release comes out. To move to it, also
+    # remove gluetun's freeze from renovate.json and its exception from
+    # .github/scripts/check-image-tags.sh.
+    # newest passteque/gluetun release: v3.41.3
     image: qmcgaw/gluetun:latest@sha256:6de0e8b9654e44b83eb74b78777b5d8acd05d157362bdd990086745a7412a468
     container_name: gluetun
     restart: unless-stopped

@@ -21,11 +21,10 @@
       "datasourceTemplate": "git-refs"
     },
     {
-      "description": "gluetun is frozen (see its rule): a PR on this comment says a release is out",
+      "description": "Frozen images (see their rule): a PR on this comment says a release is out",
       "customType": "regex",
-      "managerFilePatterns": ["/^aegis/compose\\.media\\.yaml$/"],
-      "matchStrings": ["# newest gluetun release: (?<currentValue>v\\S+)"],
-      "depNameTemplate": "passteque/gluetun",
+      "managerFilePatterns": ["/^aegis/compose\\.(media|gatus)\\.yaml$/"],
+      "matchStrings": ["# newest (?<depName>\\S+) release: (?<currentValue>v\\S+)"],
       "datasourceTemplate": "github-releases"
     }
   ],
@@ -69,16 +68,23 @@
       "enabled": false
     },
     {
-      "description": "gluetun's latest is a development build; frozen until a release has its leak fix (aegis/compose.media.yaml)",
+      "description": "Development builds, frozen until a release has their fixes; the compose files say why. Remove an image here when it moves to a release",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["qmcgaw/gluetun"],
+      "matchPackageNames": ["qmcgaw/gluetun", "twinproduction/gatus"],
       "enabled": false
     },
     {
-      "description": "On its own, so it isn't merged with routine updates: it means switching the frozen image",
+      "description": "One PR each, apart from routine updates: it means switching a frozen image",
       "matchDatasources": ["github-releases"],
-      "matchPackageNames": ["passteque/gluetun"],
-      "groupName": "gluetun release"
+      "matchPackageNames": ["passteque/gluetun", "TwiN/gatus"],
+      "groupName": "{{{depName}}} release"
+    },
+    {
+      "description": "Follow the branch only; old tags like v208 look like newer versions",
+      "matchDatasources": ["git-refs"],
+      "matchPackageNames": ["https://github.com/NixOS/nixpkgs"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "enabled": false
     },
     {
       "description": "Old mislabelled tags (20.04.1, 14.3.9) sort above the real versions",
