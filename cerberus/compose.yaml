@@ -1,7 +1,7 @@
 services:
   autoheal:
     container_name: autoheal
-    image: willfarrell/autoheal@sha256:e40b0ec4773d23df07bfa497c68f30317494563f0b4c3fce3cd32f823ce8e792
+    image: willfarrell/autoheal@sha256:e395d19a28aef91e3b8f08299778c5e9ec179ec7c6fb0301fe73ca924392b24b
     restart: unless-stopped
     environment:
       - AUTOHEAL_CONTAINER_LABEL=all
