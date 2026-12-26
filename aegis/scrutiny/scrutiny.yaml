@@ -1,0 +1,23 @@
+# Scrutiny on Aegis. Everything not set here keeps its default:
+# https://github.com/AnalogJ/scrutiny/blob/master/example.scrutiny.yaml
+#
+# Alerts go to ntfy's `alerts` topic. The address holds a token, so it comes
+# from scrutiny.env (scrutiny.env.example); without that file there are none.
+# A failed drive is reported once, not after every reading ("repeat
+# notifications" is off in Scrutiny's own settings). Hot drives are nix-config's
+# drive-temps: Scrutiny reads them once a day.
+version: 1
+
+notify:
+  # The collector runs at midnight. Without this it estimates from recent
+  # readings, which one made by hand throws off.
+  upload_period: 24h
+
+devices:
+  # The backup disk, ST8000NM0045 ZA1ECP5P
+  - scrutiny_uuid: ab8a7060-236d-5f22-bc77-d02325f2a059
+    attribute_overrides:
+      # Command Timeout: 232, unchanged from January to December 2026
+      - protocol: ATA
+        attribute_id: "188"
+        fail_threshold: 300
