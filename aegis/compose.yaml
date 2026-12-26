@@ -223,6 +223,10 @@ services:
   scrutiny:
     image: ghcr.io/analogj/scrutiny:v0.11.0-omnibus@sha256:076dcf959cc4565ad5d401d75132ea019a42a7e539ec95a6d6b68f88e7f82b5e
     container_name: scrutiny
+    # Where alerts go. Optional, so a host without it still starts.
+    env_file:
+      - path: ./scrutiny.env
+        required: false
     cap_add:
       - SYS_RAWIO
       - SYS_ADMIN #optional
@@ -235,6 +239,7 @@ services:
         #- SCRUTINY_COLLECTOR=true
     volumes:
       - ${DATA_DIR}/scrutiny/config:/opt/scrutiny/config
+      - ./scrutiny/scrutiny.yaml:/opt/scrutiny/config/scrutiny.yaml:ro
       - ${DATA_DIR}/scrutiny/influxdb2:/opt/scrutiny/influxdb
       - /run/udev:/run/udev:ro
     ports:
