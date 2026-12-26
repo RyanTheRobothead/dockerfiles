@@ -3,14 +3,18 @@
 #
 # Alerts go to ntfy's `alerts` topic. The address holds a token, so it comes
 # from scrutiny.env (scrutiny.env.example); without that file there are none.
-# A failed drive is reported once, not after every reading ("repeat
-# notifications" is off in Scrutiny's own settings). Hot drives are nix-config's
-# drive-temps: Scrutiny reads them once a day.
+# "Repeat notifications" is off in Scrutiny's own settings, so a failure is
+# reported again only when the failing value changes. The backup disk counts
+# 60 C and up as a failure (attribute 190), so while it is that hot at midnight,
+# expect an alert most days. nix-config's drive-temps watches temperature more
+# closely, and drive-sleep keeps that disk cool.
 version: 1
 
 notify:
   # The collector runs at midnight. Without this it estimates from recent
-  # readings, which one made by hand throws off.
+  # readings, which one made by hand throws off. The clock starts at a drive's
+  # first reading after a restart: one that vanished before that goes unnoticed
+  # here (drive-temps fails then).
   upload_period: 24h
 
 devices:
