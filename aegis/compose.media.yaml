@@ -72,6 +72,29 @@ services:
     restart: unless-stopped
     labels:
       - docker-volume-backup.stop-during-backup=true
+  subgen:
+    # Generates subtitles for Bazarr when no provider has good ones. Bazarr
+    # sends it the audio, so it needs no media. It has no login, so no port is
+    # published: Bazarr uses localhost:9000, and only this host and containers
+    # on the same Docker network can reach it otherwise.
+    image: mccloud/subgen:2026.12.21-vulkan@sha256:66bf1c8e39308308a93eed73d0bd49f4405d4fcdf3c7aa12fcf9df62955732b6
+    container_name: subgen
+    depends_on: ["gluetun"]
+    network_mode: service:gluetun
+    devices:
+      - /dev/dri:/dev/dri
+    environment:
+      - PUID=1000
+      - PGID=100
+      - TZ=America/Chicago
+      # The large-v3-turbo models are faster, but can't translate into English
+      - WHISPER_MODEL=large-v3-q5_0
+      - CONCURRENT_TRANSCRIPTIONS=1
+      - MODEL_PATH=/subgen/models
+    volumes:
+      # Downloaded on first use, about 1 GB, so not worth backing up
+      - subgen-models:/subgen/models
+    restart: unless-stopped
   lidarr:
     image: ghcr.io/linuxserver/lidarr:3.1.6@sha256:840da67c4cb3994238e3d05002851a0ff8f311eb0a37e622720b1e909ee987c9
     container_name: lidarr
@@ -258,3 +281,6 @@ services:
     user: 1000:100
     labels:
       - docker-volume-backup.stop-during-backup=true
+
+volumes:
+  subgen-models:
