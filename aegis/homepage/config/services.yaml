@@ -23,6 +23,12 @@
         container: radarr
         server: my-docker
         description: Movie management
+    - Bazarr:
+        href: http://aegis:6767
+        icon: bazarr.png
+        container: bazarr
+        server: my-docker
+        description: Subtitle management
     - Lidarr:
         href: http://aegis:8686
         icon: lidarr.png
