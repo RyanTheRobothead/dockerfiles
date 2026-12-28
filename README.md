@@ -54,6 +54,13 @@ https://github.com/apprenticeharper/DeDRM_tools/releases/download/7.0.0b4/DeDRM_
 * Add qBittorent to Download Client
 * Add path to `/media/movies`
 
+### Bazarr
+
+* Default port is 6767. It has no login until you set one (Settings > General > Security). Choose Forms: Basic answers 401, which fails the Gatus check.
+* Add Sonarr (`localhost`, port 8989) and Radarr (`localhost`, port 7878) with their API keys. They share gluetun's network, so `localhost` works.
+* Leave the path mappings empty: all three see the library at `/media`.
+* Add a language profile, set it as the default for series and movies, and add subtitle providers.
+
 # Looking for More?
 
 [🌐 ryandlewis.dev](https://ryandlewis.dev)

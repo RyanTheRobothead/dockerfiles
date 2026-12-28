@@ -56,6 +56,22 @@ services:
     restart: unless-stopped
     labels:
       - docker-volume-backup.stop-during-backup=true
+  bazarr:
+    image: ghcr.io/linuxserver/bazarr:1.6.3@sha256:80949d78aac6b9b1fb7a242b480e74b0370a80be966fc14bdd2133ecd93098fa
+    container_name: bazarr
+    depends_on: ["gluetun"]
+    network_mode: service:gluetun
+    environment:
+      - PUID=1000
+      - PGID=100
+      - TZ=America/Chicago
+    volumes:
+      - ${DATA_DIR}/bazarr/config:/config
+      # The same path as in Sonarr and Radarr, so Bazarr needs no path mappings
+      - ${DOWNLOADS_DIR}/media:/media
+    restart: unless-stopped
+    labels:
+      - docker-volume-backup.stop-during-backup=true
   lidarr:
     image: ghcr.io/linuxserver/lidarr:3.1.6@sha256:840da67c4cb3994238e3d05002851a0ff8f311eb0a37e622720b1e909ee987c9
     container_name: lidarr
@@ -154,6 +170,8 @@ services:
       - "[fd7a:115c:a1e0::b537:c331]:8989:8989"
       - 100.117.195.49:7878:7878 # Radarr
       - "[fd7a:115c:a1e0::b537:c331]:7878:7878"
+      - 100.117.195.49:6767:6767 # Bazarr
+      - "[fd7a:115c:a1e0::b537:c331]:6767:6767"
       - 100.117.195.49:8686:8686 # Lidarr
       - "[fd7a:115c:a1e0::b537:c331]:8686:8686"
       - 100.117.195.49:6789:6789 # Nzbget
