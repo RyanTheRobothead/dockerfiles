@@ -56,10 +56,11 @@ https://github.com/apprenticeharper/DeDRM_tools/releases/download/7.0.0b4/DeDRM_
 
 ### Bazarr
 
-* Default port is 6767. It has no login until you set one (Settings > General > Security). Choose Forms: Basic answers 401, which fails the Gatus check.
-* Add Sonarr (`localhost`, port 8989) and Radarr (`localhost`, port 7878) with their API keys. They share gluetun's network, so `localhost` works.
+* Default port is 6767. It has no login until you set one: in the General settings, under Security. Choose Form; Basic answers 401, which fails the Gatus check.
+* If you fill in Allowed hosts, include `aegis`, or the Gatus check fails.
+* First add subtitle providers and a language profile, and set the profile as the default for series and movies. Bazarr only applies the default to what it adds afterwards, so do this before connecting Sonarr and Radarr, though its tour starts with them. Otherwise, mass-edit the profile onto the existing series and movies.
+* Then add Sonarr (`localhost`, port 8989) and Radarr (`localhost`, port 7878) with their API keys. The tour advises against `localhost` in Docker, but here they share gluetun's network.
 * Leave the path mappings empty: all three see the library at `/media`.
-* Add a language profile, set it as the default for series and movies, and add subtitle providers.
 
 # Looking for More?
 
