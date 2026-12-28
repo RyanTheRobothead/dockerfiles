@@ -62,6 +62,15 @@ https://github.com/apprenticeharper/DeDRM_tools/releases/download/7.0.0b4/DeDRM_
 * Then add Sonarr (`localhost`, port 8989) and Radarr (`localhost`, port 7878) with their API keys. The tour advises against `localhost` in Docker, but here they share gluetun's network.
 * Leave the path mappings empty: all three see the library at `/media`.
 
+### Subgen
+
+Generates subtitles from the audio when Bazarr's providers have none good enough. It has no web page; set it up in Bazarr:
+
+* First let the providers work through the backlog. One that reaches its download limit is left out of searches, and Subgen would fill in for it.
+* Add the Whisper provider with the endpoint `http://localhost:9000`, and test the connection.
+* In the subtitle processing settings, turn on "Use Whisper as Fallback for Automated Searches". Leave the minimum scores alone, and the import option off: other providers often have nothing yet right after a release.
+* If you use automatic audio synchronization, exclude `whisperai` from it.
+
 # Looking for More?
 
 [🌐 ryandlewis.dev](https://ryandlewis.dev)
