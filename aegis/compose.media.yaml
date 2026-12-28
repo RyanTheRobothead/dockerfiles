@@ -74,8 +74,9 @@ services:
       - docker-volume-backup.stop-during-backup=true
   subgen:
     # Generates subtitles for Bazarr when no provider has good ones. Bazarr
-    # sends it the audio, so it needs no media. No port is published: only
-    # containers behind gluetun reach it, at localhost:9000.
+    # sends it the audio, so it needs no media. It has no login, so no port is
+    # published: Bazarr uses localhost:9000, and only this host and containers
+    # on the same Docker network can reach it otherwise.
     image: mccloud/subgen:2026.12.21-vulkan@sha256:66bf1c8e39308308a93eed73d0bd49f4405d4fcdf3c7aa12fcf9df62955732b6
     container_name: subgen
     depends_on: ["gluetun"]
