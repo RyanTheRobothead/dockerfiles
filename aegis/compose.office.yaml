@@ -55,7 +55,7 @@ services:
     labels:
       - docker-volume-backup.stop-during-backup=true
   nextcloud:
-    image: ghcr.io/linuxserver/nextcloud:35.0.4@sha256:8ec7e42a2682d2695ce93b9857025b7cf1c59a8f6da4ac8f1d7d3651b7382e85
+    image: ghcr.io/linuxserver/nextcloud:35.0.4@sha256:34981e0addfc0355ff0ebd039b287d3d6ff77f211b1c8fcf7df322d7260e4c65
     container_name: nextcloud
     # Lets php-fpm's slowlog ptrace its workers for stack traces.
     cap_add:
@@ -91,11 +91,11 @@ services:
     restart: unless-stopped
   redis:
     container_name: redis
-    image: redis:8.12.2@sha256:f0f308ce3b9a22a57e11df9e8d7fdfc48daf4351c3ca3d2c017a2fb0e9df071a
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: unless-stopped
   nc_postgres:
     container_name: nc_postgres
-    image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+    image: postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc
     restart: unless-stopped
     env_file: nextcloud_postgres.env
     volumes:

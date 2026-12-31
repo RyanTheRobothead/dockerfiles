@@ -1,7 +1,7 @@
 services:
   autoheal:
     container_name: autoheal
-    image: willfarrell/autoheal@sha256:e40b0ec4773d23df07bfa497c68f30317494563f0b4c3fce3cd32f823ce8e792
+    image: willfarrell/autoheal@sha256:c84a9a5abeb40e6f504614990f10becd4e9cace69f3219d2aedb86445de3a6b0
     restart: unless-stopped
     environment:
       - AUTOHEAL_CONTAINER_LABEL=all
@@ -30,7 +30,7 @@ services:
       - "[fd7a:115c:a1e0:ab12:4843:cd96:625d:5e80]:8888:80"
     restart: unless-stopped
   swag:
-    image: linuxserver/swag@sha256:2fc4fe31c3186f86de4745277dc4b13f3f7da432f1207ec10f8f1df2333c855c
+    image: linuxserver/swag@sha256:b5c736ed4d4705be9f5e083d72f86251f5f80f8bf3eaaa6e21c26816095cdbb5
     container_name: swag
     cap_add:
       - NET_ADMIN
