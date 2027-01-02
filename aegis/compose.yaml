@@ -12,7 +12,7 @@ include:
 services:
   autoheal:
     container_name: autoheal
-    image: willfarrell/autoheal:latest@sha256:e580a5fa80558f2e77434acd738f61007669342824d16c10f96896aedff79607
+    image: willfarrell/autoheal:latest@sha256:0065958964858c2abfb0ab5e654ab4b98dc474e3087f33e91ee8f1c3424f2dca
     restart: unless-stopped
     network_mode: host
     environment:
@@ -76,7 +76,7 @@ services:
   #  labels:
   #    - docker-volume-backup.stop-during-backup=true
   syncthing:
-    image: ghcr.io/linuxserver/syncthing:2.2.0@sha256:1c9a0bc82dcbdde972fa092718673f507c4bb9a23a584d14329333674b9f58a9
+    image: ghcr.io/linuxserver/syncthing:2.2.0@sha256:9096af40678818641b3ab4916271f590d22d1e1c881636b11ce02757629ebd3a
     container_name: syncthing
     hostname: aegis_sync #optional
     environment:
